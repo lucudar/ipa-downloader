@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.mzstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>IPA Downloader</title>
+  <link rel="stylesheet" href="terminal/xterm.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="stack.webp">
+  <script src="covers.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="store.js" defer></script>
+  <script src="artwork.js" defer></script>
+  <script src="selection.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand drag">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/>
+        <path d="M16 8v11m-5-5 5 5 5-5M10 23h12" stroke="var(--base)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>IPA Downloader</span>
+    </div>
+    <nav aria-label="Разделы" id="nav">
+      <div class="marker"></div>
+      <button data-page="catalog" title="Каталог App Store"><i data-icon="layout-grid"></i><span>App Store</span></button>
+      <button data-page="favorites" title="Избранное"><i data-icon="heart"></i><span>Избранное</span><small id="fav-count"></small></button>
+      <button data-page="downloads" title="Загрузки"><i data-icon="download"></i><span>Загрузки</span><small id="file-count"></small></button>
+      <hr>
+      <button data-page="list" title="Мой список"><i data-icon="list"></i><span>Мой список</span></button>
+      <button data-page="purchases" title="Покупки iCloud"><i data-icon="cloud-download"></i><span>Покупки iCloud</span></button>
+      <button data-page="devices" title="Устройства"><i data-icon="smartphone"></i><span>Устройства</span></button>
+    </nav>
+    <div class="side-end">
+      <button class="nav-bottom" data-page="settings" title="Настройки"><i data-icon="settings"></i><span>Настройки</span></button>
+      <hr>
+      <button class="account" data-action="account" title="Аккаунт Apple">
+        <b id="apple"></b><span>Аккаунт Apple<small id="who">Войти</small></span><i data-icon="chevron-right"></i>
+      </button>
+    </div>
+  </aside>
+  <main>
+    <header class="drag">
+      <button class="icon nav-toggle" title="Свернуть меню" aria-label="Свернуть меню" data-action="sidebar"><i data-icon="panel-left"></i></button>
+      <div class="divider"></div><h1>Каталог</h1>
+      <div class="tools">
+        <button class="icon" data-action="folder" aria-label="Открыть папку Apps" title="Открыть папку Apps"><i data-icon="folder-open"></i></button>
+        <div class="switch" id="themes" role="group" aria-label="Тема оформления">
+          <button data-theme="light" aria-label="Светлая тема" title="Светлая тема"><i data-icon="sun"></i></button>
+          <button data-theme="dark" aria-label="Тёмная тема" title="Тёмная тема"><i data-icon="moon"></i></button>
+        </div>
+      </div>
+      <div class="win-controls" hidden>
+        <button data-action="min" aria-label="Свернуть" title="Свернуть"><i data-icon="minus"></i></button>
+        <button data-action="max" aria-label="Развернуть" title="Развернуть"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="1.4" fill="none" stroke="currentColor"/></svg></button>
+        <button data-action="close" title="Закрыть" aria-label="Закрыть"><i data-icon="x"></i></button>
+      </div>
+    </header>
+    <div id="scroll">
+      <div class="wrap">
+        <section id="hero">
+          <div class="glass"></div>
+          <div class="art"><img src="stack.webp" alt="" draggable="false"></div>
+          <div class="pitch">
+            <h2>Скачать IPA</h2>
+            <form id="search" role="search">
+              <label class="field"><i data-icon="search"></i>
+                <input id="query" type="text" maxlength="180" autocomplete="off" spellcheck="false" aria-label="Название, ID, Bundle ID или ссылка App Store" placeholder="Название, ID или ссылка App Store">
+                <kbd>Ctrl K</kbd>
+                <button type="button" title="Очистить поиск" aria-label="Очистить поиск" data-action="clear" hidden><i data-icon="x"></i></button>
+              </label>
+              <button class="primary" type="submit" aria-label="Найти">Найти<i data-icon="arrow-right"></i></button>
+            </form>
+          </div>
+        </section>
+        <section id="content"></section>
+      </div>
+    </div>
+    <div id="selection" hidden></div>
+  </main>
+  <div class="pop" id="popup" hidden></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+Mono/Upstream.ps1 -text
+Mono/UpstreamApps.txt -text
+Mono/Web/catalog.js -text
+Mono/Web/covers.js -text
+Mono/Web/icons.js -text
+*.png binary
+*.ico binary
+*.woff2 binary
+*.webp binary

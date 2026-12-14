@@ -318,7 +318,7 @@ namespace MonoIPA {
                 case "init":
                     return new {apps=Apps,data=Program.Root,files=Files(),custom=ReadList(Custom),versions=CoreUpdates.Status()};
                 case "updates":return await CoreUpdates.Check(req.full);
-                case "releases":Process.Start(new ProcessStartInfo("https://github.com/kda2495/IPA_Downloader/releases"){UseShellExecute=true});return true;
+                case "releases":Process.Start(new ProcessStartInfo("https://github.com/lucudar/ipa-downloader/releases"){UseShellExecute=true});return true;
                 case "components":return await Task.Run(()=>Components.Inspect(RuntimeVersion));
                 case "appleDevices":Process.Start(new ProcessStartInfo("https://apps.microsoft.com/detail/9np83lwlpz9k"){UseShellExecute=true});return true;
                 case "menuInput":if(req.term!=null && req.term.Length<=4096)menu?.Send(req.term,false);return true;
